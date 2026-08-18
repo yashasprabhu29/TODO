@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simple TODO App</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+        <div class="brand">
+            <h1>Simple TODO App</h1>
+        </div>
+
+        <div class="user-area">
+            <span id="currentUser">Vignesh Kumar</span>
+
+            <button
+                class="logout-btn"
+                id="logoutBtn"
+                title="Logout"
+            >
+                ↪
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN APPLICATION -->
+    <main class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-user">
+                <strong id="sidebarUser">
+                    Vignesh Kumar
+                </strong>
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <div class="sidebar-title">
+                    MY LISTS
+                </div>
+
+                <div
+                    class="lists-container"
+                    id="listsContainer"
+                >
+                    <!-- Lists are loaded by lists.js -->
+                </div>
+
+                <button
+                    class="new-list-btn"
+                    id="newListBtn"
+                    type="button"
+                >
+                    + New List
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <section class="main-content">
+
+            <div class="content-header">
+
+                <div class="list-title-area">
+
+                    <h2 id="currentListName">
+                        My List
+                    </h2>
+
+                    <button
+                        class="icon-btn"
+                        id="editListBtn"
+                        type="button"
+                        title="Edit list"
+                    >
+                        ✎
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="new-task-btn"
+                    id="newTaskBtn"
+                    type="button"
+                >
+                    + New Task
+                </button>
+
+            </div>
+
+
+            <!-- TASKS -->
+            <section class="tasks-section">
+
+                <div
+                    class="task-list"
+                    id="taskList"
+                >
+                    <!-- Tasks loaded by tasks.js -->
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    hidden
+                >
+
+                    <h3>No tasks yet</h3>
+
+                    <p>
+                        Create your first task for this list.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <aside class="statistics-panel">
+
+            <div class="statistics-title">
+                LIST STATISTICS
+            </div>
+
+
+            <div class="statistics-list">
+
+                <div class="stat-row">
+                    <span>Total Tasks</span>
+                    <strong id="totalTasks">0</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Pending</span>
+                    <strong id="pendingTasks">0</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Completed</span>
+                    <strong id="completedTasks">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="tag-statistics">
+
+                <div class="stat-row">
+                    <span>Important</span>
+                    <strong id="importantCount">0</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Time-sensitive</span>
+                    <strong id="timeSensitiveCount">0</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Healthy</span>
+                    <strong id="healthyCount">0</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>No Tag</span>
+                    <strong id="noTagCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- SHARED ACCESS -->
+            <div class="shared-access">
+
+                <div class="statistics-title">
+                    SHARED ACCESS
+                </div>
+
+                <div
+                    class="public-link"
+                    id="publicLink"
+                >
+                    Public access disabled
+                </div>
+
+                <button
+                    class="copy-link-btn"
+                    id="copyPublicLinkBtn"
+                    type="button"
+                >
+                    Copy Public Link
+                </button>
+
+                <button
+                    class="provide-access-btn"
+                    id="provideAccessBtn"
+                    type="button"
+                >
+                    Provide Access
+                </button>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+</div>
+
+
+<!-- LIST MODAL -->
+<div
+    class="modal"
+    id="listModal"
+    hidden
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>List</h2>
+
+            <button
+                class="close-btn"
+                id="closeListModal"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="listForm">
+
+            <div class="form-group">
+
+                <label for="listName">
+                    List name
+                </label>
+
+                <input
+                    type="text"
+                    id="listName"
+                    placeholder="Enter list name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelListBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Save
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TASK MODAL -->
+<div
+    class="modal"
+    id="taskModal"
+    hidden
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>New Task</h2>
+
+            <button
+                class="close-btn"
+                id="closeTaskModal"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <div class="form-group">
+
+                <label for="taskTitle">
+                    Title
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter task title"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="taskDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Enter task description"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="taskTags">
+                    Tags
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTags"
+                    placeholder="important, healthy"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="taskPriority">
+                    Priority
+                </label>
+
+                <select id="taskPriority">
+
+                    <option value="normal">
+                        Normal
+                    </option>
+
+                    <option value="important">
+                        Important
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelTaskBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Create Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="/js/app.js"></script>
+<script src="/js/lists.js"></script>
+<script src="/js/tasks.js"></script>
+<script src="/js/statistics.js"></script>
+<script src="/js/share.js"></script>
+
+</body>
+</html>

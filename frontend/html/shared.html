@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared List | TODO</title>
+    <link rel="stylesheet" href="/css/shared.css">
+</head>
+<body>
+
+<header class="shared-header">
+
+    <div class="shared-brand">
+        <h1>Simple TODO</h1>
+    </div>
+
+    <div class="shared-user">
+        <a href="/login">Sign In</a>
+    </div>
+
+</header>
+
+<main class="shared-page">
+
+    <section class="shared-container">
+
+        <div class="shared-header-content">
+
+            <span class="shared-label">
+                SHARED LIST
+            </span>
+
+            <h2 id="shared-list-title">
+                Groceries
+            </h2>
+
+            <p>
+                Tasks shared with you
+            </p>
+
+        </div>
+
+        <div class="shared-content">
+
+            <div class="shared-task-list" id="shared-task-list">
+
+                <article class="shared-task">
+
+                    <div class="shared-task-info">
+
+                        <h3>Snacks</h3>
+
+                        <div class="shared-tags">
+                            <span class="tag">
+                                Important
+                            </span>
+
+                            <span class="tag">
+                                Time-sensitive
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <span class="task-status">
+                        Pending
+                    </span>
+
+                </article>
+
+                <article class="shared-task">
+
+                    <div class="shared-task-info">
+
+                        <h3>Vegetables</h3>
+
+                        <div class="shared-tags">
+                            <span class="tag">
+                                Healthy
+                            </span>
+
+                            <span class="tag">
+                                Time-sensitive
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <span class="task-status">
+                        Pending
+                    </span>
+
+                </article>
+
+            </div>
+
+            <div class="shared-empty" id="shared-empty" hidden>
+                <h3>No shared tasks</h3>
+                <p>This list currently has no tasks.</p>
+            </div>
+
+        </div>
+
+        <div class="shared-stats">
+
+            <div class="shared-stat">
+                <span>Total Tasks</span>
+                <strong id="shared-total">2</strong>
+            </div>
+
+            <div class="shared-stat">
+                <span>Pending</span>
+                <strong id="shared-pending">2</strong>
+            </div>
+
+            <div class="shared-stat">
+                <span>Completed</span>
+                <strong id="shared-completed">0</strong>
+            </div>
+
+        </div>
+
+        <div class="shared-footer">
+
+            <p>
+                This list was shared with you.
+            </p>
+
+            <a href="/">
+                Open TODO App
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/js/shared.js"></script>
+
+</body>
+</html>
